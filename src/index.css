@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* Import Font Premium */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@200;300;400;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Inter:wght@300;400;500;600&display=swap");
+
+/* ─── Tailwind v4: daftarkan custom tokens via theme() ─────────────────────── */
+@theme {
+  --color-deep-void: #010204;
+  --color-space-blue: #00d4ff;
+  --font-sans: "Inter", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+/* ─── Base ──────────────────────────────────────────────────────────────────── */
+:root {
+  background-color: #010204;
+  color: white;
+}
+
+.font-serif {
+  font-family: "Cormorant Garamond", serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  font-family: "Inter", sans-serif;
+}
+
+/* ─── Starfield ─────────────────────────────────────────────────────────────── */
+/* Dibuat dengan 3 layer berbeda kecepatan agar terasa depth */
+.space-stars,
+.space-stars::before,
+.space-stars::after {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 50%;
+}
+
+.space-stars {
+  width: 1px;
+  height: 1px;
+  background: transparent;
+  box-shadow:
+    /* Layer 1 — bintang kecil tersebar */
+    8vw 15vh 0 1px rgba(255, 255, 255, 0.6),
+    23vw 42vh 0 1px rgba(255, 255, 255, 0.4),
+    45vw 8vh 0 1px rgba(255, 255, 255, 0.5),
+    67vw 65vh 0 1px rgba(255, 255, 255, 0.3),
+    82vw 28vh 0 1px rgba(255, 255, 255, 0.6),
+    12vw 78vh 0 1px rgba(0, 212, 255, 0.5),
+    56vw 92vh 0 1px rgba(255, 255, 255, 0.4),
+    91vw 47vh 0 1px rgba(0, 212, 255, 0.4),
+    34vw 61vh 0 1px rgba(255, 255, 255, 0.3),
+    75vw 13vh 0 1px rgba(255, 255, 255, 0.5),
+    2vw 53vh 0 1px rgba(255, 255, 255, 0.4),
+    48vw 35vh 0 1px rgba(0, 212, 255, 0.3),
+    95vw 82vh 0 1px rgba(255, 255, 255, 0.5),
+    19vw 6vh 0 1px rgba(255, 255, 255, 0.6);
+  animation: starDrift 120s linear infinite;
+  opacity: 0.45;
+  z-index: 0;
+}
+
+.space-stars::before {
+  content: "";
+  width: 2px;
+  height: 2px;
+  background: transparent;
+  box-shadow:
+    /* Layer 2 — bintang medium, lebih lambat */
+    38vw 22vh 0 1px rgba(0, 212, 255, 0.35),
+    61vw 71vh 0 1px rgba(255, 255, 255, 0.5),
+    14vw 88vh 0 1px rgba(255, 255, 255, 0.4),
+    85vw 40vh 0 1px rgba(0, 212, 255, 0.4),
+    29vw 55vh 0 1px rgba(255, 255, 255, 0.3),
+    72vw 4vh 0 1px rgba(255, 255, 255, 0.6),
+    5vw 33vh 0 1px rgba(0, 212, 255, 0.3),
+    53vw 17vh 0 1px rgba(255, 255, 255, 0.4);
+  animation: starDrift 180s linear infinite;
+  opacity: 0.35;
+}
+
+.space-stars::after {
+  content: "";
+  width: 3px;
+  height: 3px;
+  background: transparent;
+  box-shadow:
+    /* Layer 3 — bintang besar, paling lambat */
+    42vw 58vh 0 1px rgba(0, 212, 255, 0.5),
+    78vw 24vh 0 1px rgba(255, 255, 255, 0.7),
+    16vw 69vh 0 1px rgba(0, 212, 255, 0.45),
+    60vw 90vh 0 1px rgba(255, 255, 255, 0.5),
+    93vw 12vh 0 1px rgba(0, 212, 255, 0.4);
+  animation: starDrift 240s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes starDrift {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* ─── Text Reveal ───────────────────────────────────────────────────────────── */
+.text-reveal-container {
+  overflow: hidden;
+  /* Padding ekstra supaya descender (y, g, j) dan ascender tidak terpotong */
+  padding-bottom: 0.2em;
+  padding-top: 0.05em;
+  /* Kompensasi agar spacing layout tidak bergeser */
+  margin-bottom: -0.2em;
+  margin-top: -0.05em;
+}
+
+/* ─── Glass Card ────────────────────────────────────────────────────────────── */
+.glass-card-premium {
+  background: rgba(0, 212, 255, 0.02);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(0, 212, 255, 0.12);
+  box-shadow:
+    0 0 60px -20px rgba(0, 212, 255, 0.1),
+    0 20px 60px -15px rgba(0, 0, 0, 0.6);
+}
+
+/* ─── Custom Pulse (lebih halus dari default Tailwind) ──────────────────────── */
+@keyframes pulse-slow {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 3s ease-in-out infinite;
+}
+
+/* ─── Custom Scrollbar ──────────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 3px;
+}
+::-webkit-scrollbar-track {
+  background: #010204;
+}
+::-webkit-scrollbar-thumb {
+  background: #00d4ff40;
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00d4ff80;
+}

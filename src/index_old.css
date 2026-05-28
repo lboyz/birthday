@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* Import Font Premium */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,400;1,700&family=Inter:wght@200;400;600&display=swap");
+
+:root {
+  background-color: #010204;
+  color: white;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  perspective: 1000px; /* Untuk efek 3D */
+}
+
+/* Background Partikel CSS (Sangat Ringan) */
+.space-stars {
+  position: fixed;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow:
+    10vw 20vh white,
+    30vw 50vh #00d4ff,
+    90vw 10vh white,
+    70vw 80vh #00d4ff,
+    20vw 90vh white,
+    50vw 30vh white;
+  animation: spaceFly 100s linear infinite;
+  opacity: 0.3;
+  z-index: 0;
+}
+
+@keyframes spaceFly {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-100vh);
+  }
+}
+
+/* Premium Reveal Animation untuk Teks */
+.text-reveal-container {
+  overflow: hidden;
+  position: relative;
+}
+
+.glass-card-premium {
+  background: rgba(255, 255, 255, 0.01);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(0, 212, 255, 0.1);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+}
+
+/* Custom Scrollbar Blue Electric */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #010204;
+}
+::-webkit-scrollbar-thumb {
+  background: #00d4ff;
+  border-radius: 10px;
+}
